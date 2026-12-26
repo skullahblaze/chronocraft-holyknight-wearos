@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">ChronoCraft: Holy Knight</string>
+
+    <!-- Configuration Category Names -->
+    <string name="config_face_style">Watch Face Style</string>
+    <string name="config_aura_theme">Aura &amp; Accent Glow</string>
+    <string name="config_aura_glow">Purple Holy Aura Glow</string>
+    <string name="config_second_hand">Sweep Second Hand</string>
+
+    <!-- Face Style Options -->
+    <string name="face_paladin_relic">Paladin Relic (Analog)</string>
+    <string name="face_templar_aegis">Templar Aegis (Digital HUD)</string>
+    <string name="face_chrono_pro">Chronograph Pro (Analog)</string>
+
+    <!-- Aura Color Theme Options -->
+    <string name="theme_amethyst_aura">Amethyst Holy Aura</string>
+    <string name="theme_royal_violet">Sanctified Violet</string>
+    <string name="theme_celestial_gold">Celestial Gold</string>
+    <string name="theme_crimson_oath">Crimson Oath</string>
+    <string name="theme_glacier_steel">Glacier Steel</string>
+
+    <!-- Complication Slot Names -->
+    <string name="comp_slot_left">Left Wing Crest</string>
+    <string name="comp_slot_bottom">Sanctum Shield</string>
+    <string name="comp_slot_right">Right Wing Crest</string>
+
+    <!-- WFF v2 Preset Flavors -->
+    <string name="flavor_paladin_label">Sanctified Paladin</string>
+    <string name="flavor_templar_label">Templar Vanguard</string>
+    <string name="flavor_chrono_label">Obsidian Chronograph</string>
+</resources>

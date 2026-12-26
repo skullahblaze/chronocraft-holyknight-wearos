@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:10:36" />
+    <Metadata key="STEP_GOAL" value="10000" />
+
+    <UserConfigurations>
+        <!-- Select between Paladin Relic (Holy Knight Analog), Templar Aegis (Holy Knight Digital), and Chronograph Pro -->
+        <ListConfiguration
+            id="face_style"
+            displayName="config_face_style"
+            screenReaderText="config_face_style"
+            defaultValue="0">
+            <ListOption id="0" displayName="face_paladin_relic" screenReaderText="face_paladin_relic" />
+            <ListOption id="1" displayName="face_templar_aegis" screenReaderText="face_templar_aegis" />
+            <ListOption id="2" displayName="face_chrono_pro" screenReaderText="face_chrono_pro" />
+        </ListConfiguration>
+
+        <!-- Primary glow (0), bright steel/ivory (1), luminous secondary highlight (2) -->
+        <ColorConfiguration
+            id="aura_theme"
+            displayName="config_aura_theme"
+            screenReaderText="config_aura_theme"
+            defaultValue="0">
+            <ColorOption id="0" displayName="theme_amethyst_aura" screenReaderText="theme_amethyst_aura" colors="#FFA855F7 #FFF3E8FF #FFC084FC" />
+            <ColorOption id="1" displayName="theme_royal_violet" screenReaderText="theme_royal_violet" colors="#FF9333EA #FFFAF5FF #FFE879F9" />
+            <ColorOption id="2" displayName="theme_celestial_gold" screenReaderText="theme_celestial_gold" colors="#FFE5B869 #FFFFFBEB #FFF59E0B" />
+            <ColorOption id="3" displayName="theme_crimson_oath" screenReaderText="theme_crimson_oath" colors="#FFEF4444 #FFFFF1F2 #FFF97316" />
+            <ColorOption id="4" displayName="theme_glacier_steel" screenReaderText="theme_glacier_steel" colors="#FF38BDF8 #FFF0F9FF #FF818CF8" />
+        </ColorConfiguration>
+
+        <BooleanConfiguration
+            id="show_aura_glow"
+            displayName="config_aura_glow"
+            screenReaderText="config_aura_glow"
+            defaultValue="TRUE" />
+
+        <BooleanConfiguration
+            id="show_second_hand"
+            displayName="config_second_hand"
+            screenReaderText="config_second_hand"
+            defaultValue="TRUE" />
+
+        <!-- WFF v2 Preset Flavors displayed in Wear OS companion watch face editor -->
+        <Flavors defaultValue="flavor_paladin">
+            <Flavor id="flavor_paladin" displayName="flavor_paladin_label" screenReaderText="flavor_paladin_label">
+                <Configuration id="face_style" optionId="0" />
+                <Configuration id="aura_theme" optionId="0" />
+                <Configuration id="show_aura_glow" optionId="TRUE" />
+                <Configuration id="show_second_hand" optionId="TRUE" />
+                <ComplicationSlot slotId="1">
+                    <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="2">
+                    <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="3">
+                    <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+            </Flavor>
+
+            <Flavor id="flavor_templar" displayName="flavor_templar_label" screenReaderText="flavor_templar_label">
+                <Configuration id="face_style" optionId="1" />
+                <Configuration id="aura_theme" optionId="1" />
+                <Configuration id="show_aura_glow" optionId="TRUE" />
+                <Configuration id="show_second_hand" optionId="TRUE" />
+                <ComplicationSlot slotId="1">
+                    <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="2">
+                    <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="3">
+                    <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+                </ComplicationSlot>
+            </Flavor>
+
+            <Flavor id="flavor_chrono" displayName="flavor_chrono_label" screenReaderText="flavor_chrono_label">
+                <Configuration id="face_style" optionId="2" />
+                <Configuration id="aura_theme" optionId="2" />
+                <Configuration id="show_aura_glow" optionId="FALSE" />
+                <Configuration id="show_second_hand" optionId="TRUE" />
+                <ComplicationSlot slotId="1">
+                    <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="2">
+                    <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+                </ComplicationSlot>
+                <ComplicationSlot slotId="3">
+                    <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" />
+                </ComplicationSlot>
+            </Flavor>
+        </Flavors>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF040308">
+
+        <!-- =============================================================== -->
+        <!-- LAYER 1: BASE DIAL BACKGROUND PER SELECTED FACE STYLE           -->
+        <!-- =============================================================== -->
+        <ListConfiguration id="face_style">
+            <!-- 0: PALADIN RELIC (HOLY KNIGHT ANALOG) -->
+            <ListOption id="0">
+                <Group name="paladin_base_group" x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="35" />
+                    <PartImage x="0" y="0" width="450" height="450">
+                        <Image resource="bg_paladin_dial" />
+                    </PartImage>
+                </Group>
+            </ListOption>
+
+            <!-- 1: TEMPLAR AEGIS (HOLY KNIGHT DIGITAL HUD) -->
+            <ListOption id="1">
+                <Group name="templar_base_group" x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="30" />
+                    <PartImage x="0" y="0" width="450" height="450">
+                        <Image resource="bg_templar_dial" />
+                    </PartImage>
+                </Group>
+            </ListOption>
+
+            <!-- 2: CHRONOGRAPH PRO (CLASSIC ANALOG) -->
+            <ListOption id="2">
+                <Group name="chrono_base_group" x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="30" />
+                    <PartImage x="0" y="0" width="450" height="450">
+                        <Image resource="bg_chrono_dial" />
+                    </PartImage>
+                </Group>
+            </ListOption>
+        </ListConfiguration>
+
+        <!-- =============================================================== -->
+        <!-- LAYER 2: BREATHING PURPLE HOLY AURA GLOW (ACTIVE MODE ONLY)     -->
+        <!-- =============================================================== -->
+        <Condition>
+            <Expressions>
+                <Expression name="paladin_aura_on">
+                    <![CDATA[[CONFIGURATION.show_aura_glow] == "TRUE" && [CONFIGURATION.face_style] == "0"]]>
+                </Expression>
+                <Expression name="templar_aura_on">
+                    <![CDATA[[CONFIGURATION.show_aura_glow] == "TRUE" && [CONFIGURATION.face_style] == "1"]]>
+                </Expression>
+            </Expressions>
+            <Compare expression="paladin_aura_on">
+                <Group name="paladin_aura_group" x="0" y="0" width="450" height="450" alpha="220">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Transform target="alpha" value="175 + 70 * sin([UTC_TIMESTAMP] / 850.0)" />
+                    <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.aura_theme.0]">
+                        <Image resource="bg_paladin_aura" />
+                    </PartImage>
+                </Group>
+            </Compare>
+            <Compare expression="templar_aura_on">
+                <Group name="templar_aura_group" x="0" y="0" width="450" height="450" alpha="220">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Transform target="alpha" value="180 + 65 * sin([UTC_TIMESTAMP] / 780.0)" />
+                    <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.aura_theme.0]">
+                        <Image resource="bg_templar_aura" />
+                    </PartImage>
+                </Group>
+            </Compare>
+        </Condition>
+
+        <!-- =============================================================== -->
+        <!-- LAYER 3: CUSTOMIZABLE WEAR OS COMPLICATION SLOTS (3 CRESTS)     -->
+        <!-- =============================================================== -->
+
+        <!-- SLOT 1: LEFT WING CREST -->
+        <ComplicationSlot
+            slotId="1"
+            name="comp_left"
+            displayName="comp_slot_left"
+            x="76"
+            y="244"
+            width="88"
+            height="88"
+            supportedTypes="RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY"
+            isCustomizable="TRUE">
+            <BoundingOval x="0" y="0" width="88" height="88" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="STEP_COUNT"
+                defaultSystemProviderType="RANGED_VALUE" />
+
+            <Complication type="RANGED_VALUE">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Ellipse x="3" y="3" width="82" height="82">
+                        <Fill color="#D8090612" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="210">
+                    <Variant mode="AMBIENT" target="alpha" value="70" />
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="405" direction="CLOCKWISE">
+                        <Stroke color="#44A855F7" thickness="5" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="135" direction="CLOCKWISE">
+                        <Transform
+                            target="endAngle"
+                            value="135 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                        <Stroke color="[CONFIGURATION.aura_theme.0]" thickness="5" cap="ROUND" />
+                    </Arc>
+                </PartDraw>
+                <PartImage x="34" y="14" width="20" height="20" tintColor="[CONFIGURATION.aura_theme.2]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="36" width="72" height="24">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="60" width="68" height="16">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Ellipse x="3" y="3" width="82" height="82">
+                        <Fill color="#D8090612" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="210">
+                    <Variant mode="AMBIENT" target="alpha" value="70" />
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="34" y="14" width="20" height="20" tintColor="[CONFIGURATION.aura_theme.2]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="36" width="72" height="24">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="60" width="68" height="16">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="170">
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="24" y="24" width="40" height="40" tintColor="[CONFIGURATION.aura_theme.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="170">
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="22" y="22" width="44" height="44">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- SLOT 2: BOTTOM SANCTUM SHIELD -->
+        <ComplicationSlot
+            slotId="2"
+            name="comp_bottom"
+            displayName="comp_slot_bottom"
+            x="181"
+            y="306"
+            width="88"
+            height="88"
+            supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY"
+            isCustomizable="TRUE">
+            <BoundingOval x="0" y="0" width="88" height="88" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="DAY_AND_DATE"
+                defaultSystemProviderType="SHORT_TEXT" />
+
+            <Complication type="SHORT_TEXT">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <RoundRectangle x="16" y="12" width="56" height="60" cornerRadiusX="14" cornerRadiusY="18">
+                        <Fill color="#DC090612" />
+                    </RoundRectangle>
+                </PartDraw>
+                <PartImage x="4" y="4" width="80" height="80" tintColor="[CONFIGURATION.aura_theme.0]" alpha="230">
+                    <Variant mode="AMBIENT" target="alpha" value="80" />
+                    <Image resource="shield_date_frame" />
+                </PartImage>
+                <PartText x="10" y="20" width="68" height="18">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="40" width="68" height="28">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="21" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="RANGED_VALUE">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Ellipse x="3" y="3" width="82" height="82">
+                        <Fill color="#D8090612" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="210">
+                    <Variant mode="AMBIENT" target="alpha" value="70" />
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="405" direction="CLOCKWISE">
+                        <Stroke color="#44A855F7" thickness="5" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="135" direction="CLOCKWISE">
+                        <Transform
+                            target="endAngle"
+                            value="135 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                        <Stroke color="[CONFIGURATION.aura_theme.0]" thickness="5" cap="ROUND" />
+                    </Arc>
+                </PartDraw>
+                <PartText x="8" y="32" width="72" height="24">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="57" width="68" height="16">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="4" y="4" width="80" height="80" tintColor="[CONFIGURATION.aura_theme.0]" alpha="180">
+                    <Image resource="shield_date_frame" />
+                </PartImage>
+                <PartImage x="24" y="24" width="40" height="40" tintColor="[CONFIGURATION.aura_theme.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="4" y="4" width="80" height="80" tintColor="[CONFIGURATION.aura_theme.0]" alpha="180">
+                    <Image resource="shield_date_frame" />
+                </PartImage>
+                <PartImage x="22" y="22" width="44" height="44">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- SLOT 3: RIGHT WING CREST -->
+        <ComplicationSlot
+            slotId="3"
+            name="comp_right"
+            displayName="comp_slot_right"
+            x="286"
+            y="244"
+            width="88"
+            height="88"
+            supportedTypes="RANGED_VALUE SHORT_TEXT MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY"
+            isCustomizable="TRUE">
+            <BoundingOval x="0" y="0" width="88" height="88" />
+            <DefaultProviderPolicy
+                defaultSystemProvider="WATCH_BATTERY"
+                defaultSystemProviderType="RANGED_VALUE" />
+
+            <Complication type="RANGED_VALUE">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Ellipse x="3" y="3" width="82" height="82">
+                        <Fill color="#D8090612" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="210">
+                    <Variant mode="AMBIENT" target="alpha" value="70" />
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="405" direction="CLOCKWISE">
+                        <Stroke color="#44A855F7" thickness="5" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="44" centerY="44" width="76" height="76" startAngle="135" endAngle="135" direction="CLOCKWISE">
+                        <Transform
+                            target="endAngle"
+                            value="135 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                        <Stroke color="[CONFIGURATION.aura_theme.0]" thickness="5" cap="ROUND" />
+                    </Arc>
+                </PartDraw>
+                <PartImage x="34" y="14" width="20" height="20" tintColor="[CONFIGURATION.aura_theme.2]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="36" width="72" height="24">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="60" width="68" height="16">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="SHORT_TEXT">
+                <PartDraw x="0" y="0" width="88" height="88">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Ellipse x="3" y="3" width="82" height="82">
+                        <Fill color="#D8090612" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="210">
+                    <Variant mode="AMBIENT" target="alpha" value="70" />
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="34" y="14" width="20" height="20" tintColor="[CONFIGURATION.aura_theme.2]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+                <PartText x="8" y="36" width="72" height="24">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                <PartText x="10" y="60" width="68" height="16">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="170">
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="24" y="24" width="40" height="40" tintColor="[CONFIGURATION.aura_theme.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="0" y="0" width="88" height="88" tintColor="[CONFIGURATION.aura_theme.0]" alpha="170">
+                    <Image resource="comp_crest_ring" />
+                </PartImage>
+                <PartImage x="22" y="22" width="44" height="44">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- =============================================================== -->
+        <!-- LAYER 4: TEMPLAR AEGIS DIGITAL HUD CLOCK (WHEN face_style == 1) -->
+        <!-- =============================================================== -->
+        <Condition>
+            <Expressions>
+                <Expression name="is_templar_digital">
+                    <![CDATA[[CONFIGURATION.face_style] == "1"]]>
+                </Expression>
+            </Expressions>
+            <Compare expression="is_templar_digital">
+                <Group name="templar_digital_hud" x="0" y="0" width="450" height="450">
+                    <!-- Dynamic seconds progress arc around bezel -->
+                    <PartDraw x="0" y="0" width="450" height="450">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <Arc centerX="225" centerY="225" width="424" height="424" startAngle="0" endAngle="0" direction="CLOCKWISE">
+                            <Transform target="endAngle" value="[SECOND] * 6" />
+                            <Stroke color="[CONFIGURATION.aura_theme.0]" thickness="6" cap="ROUND" />
+                        </Arc>
+                    </PartDraw>
+
+                    <!-- Date Ribbon above digital time -->
+                    <PartText x="95" y="106" width="260" height="24">
+                        <Variant mode="AMBIENT" target="alpha" value="140" />
+                        <Text align="CENTER" ellipsis="FALSE">
+                            <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]">
+                                <Template>AEGIS · %s %s %d<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+
+                    <!-- Main Luminous Digital Time -->
+                    <DigitalClock x="45" y="132" width="360" height="92">
+                        <TimeText x="0" y="0" width="360" height="92" format="HH:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="190" />
+                            <Font family="SYNC_TO_DEVICE" size="78" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.1]">
+                                <OutGlow color="[CONFIGURATION.aura_theme.0]" radius="12" />
+                            </Font>
+                        </TimeText>
+                    </DigitalClock>
+
+                    <!-- Live Seconds Sub-Readout (hidden in Ambient) -->
+                    <DigitalClock x="175" y="216" width="100" height="28">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <TimeText x="0" y="0" width="100" height="28" format="ss" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                            <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" slant="NORMAL" color="[CONFIGURATION.aura_theme.2]" />
+                        </TimeText>
+                    </DigitalClock>
+                </Group>
+            </Compare>
+        </Condition>
+
+        <!-- =============================================================== -->
+        <!-- LAYER 5: ANALOG SWORD HANDS (PALADIN RELIC & CHRONOGRAPH PRO)   -->
+        <!-- =============================================================== -->
+        <Condition>
+            <Expressions>
+                <Expression name="is_analog_face">
+                    <![CDATA[[CONFIGURATION.face_style] == "0" || [CONFIGURATION.face_style] == "2"]]>
+                </Expression>
+            </Expressions>
+            <Compare expression="is_analog_face">
+                <AnalogClock x="0" y="0" width="450" height="450">
+                    <!-- Active Broadsword Hour Hand -->
+                    <HourHand
+                        resource="hand_sword_hour"
+                        x="195"
+                        y="95"
+                        width="60"
+                        height="170"
+                        pivotX="0.5"
+                        pivotY="0.7647"
+                        alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                    </HourHand>
+                    <!-- AOD Hollow Hour Hand -->
+                    <HourHand
+                        resource="hand_sword_hour_aod"
+                        x="195"
+                        y="95"
+                        width="60"
+                        height="170"
+                        pivotX="0.5"
+                        pivotY="0.7647"
+                        tintColor="[CONFIGURATION.aura_theme.2]"
+                        alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="215" />
+                    </HourHand>
+
+                    <!-- Active Consecrated Lance Minute Hand -->
+                    <MinuteHand
+                        resource="hand_sword_minute"
+                        x="201"
+                        y="45"
+                        width="48"
+                        height="220"
+                        pivotX="0.5"
+                        pivotY="0.8182"
+                        alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                    </MinuteHand>
+                    <!-- AOD Hollow Minute Hand -->
+                    <MinuteHand
+                        resource="hand_sword_minute_aod"
+                        x="201"
+                        y="45"
+                        width="48"
+                        height="220"
+                        pivotX="0.5"
+                        pivotY="0.8182"
+                        tintColor="[CONFIGURATION.aura_theme.2]"
+                        alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="215" />
+                    </MinuteHand>
+                </AnalogClock>
+            </Compare>
+        </Condition>
+
+        <!-- =============================================================== -->
+        <!-- LAYER 6: SWEEPING RADIANT CROSS-STAFF SECOND HAND (OPTIONAL)    -->
+        <!-- =============================================================== -->
+        <Condition>
+            <Expressions>
+                <Expression name="analog_with_seconds">
+                    <![CDATA[([CONFIGURATION.face_style] == "0" || [CONFIGURATION.face_style] == "2") && [CONFIGURATION.show_second_hand] == "TRUE"]]>
+                </Expression>
+            </Expressions>
+            <Compare expression="analog_with_seconds">
+                <AnalogClock x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <SecondHand
+                        resource="hand_cross_second"
+                        x="209"
+                        y="35"
+                        width="32"
+                        height="240"
+                        pivotX="0.5"
+                        pivotY="0.7917"
+                        tintColor="[CONFIGURATION.aura_theme.0]">
+                        <Sweep frequency="15" />
+                    </SecondHand>
+                </AnalogClock>
+            </Compare>
+        </Condition>
+
+        <!-- Center Amethyst Pinion Cap (Analog Faces Only) -->
+        <Condition>
+            <Expressions>
+                <Expression name="analog_pinion">
+                    <![CDATA[[CONFIGURATION.face_style] == "0" || [CONFIGURATION.face_style] == "2"]]>
+                </Expression>
+            </Expressions>
+            <Compare expression="analog_pinion">
+                <PartImage x="211" y="211" width="28" height="28" tintColor="[CONFIGURATION.aura_theme.0]">
+                    <Variant mode="AMBIENT" target="alpha" value="140" />
+                    <Image resource="hand_center_gem" />
+                </PartImage>
+            </Compare>
+        </Condition>
+
+    </Scene>
+</WatchFace>
