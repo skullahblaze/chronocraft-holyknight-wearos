@@ -21,8 +21,8 @@ echo "==> 2. Linking Watch Face Format APK..."
   --manifest "$ROOT_DIR/app/src/main/AndroidManifest.xml" \
   --min-sdk-version 34 \
   --target-sdk-version 35 \
-  --version-code 1 \
-  --version-name "1.0.0" \
+  --version-code 2 \
+  --version-name "1.0.1" \
   -o "$OUT_DIR/chronocraft-holyknight-unsigned.apk" \
   "$FLAT_DIR/resources.zip"
 
